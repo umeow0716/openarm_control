@@ -1,3 +1,6 @@
+import os
+
+from glob import glob
 from setuptools import find_packages, setup
 
 package_name = 'openarm_control'
@@ -10,6 +13,10 @@ setup(
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
+        (os.path.join('share', package_name, 'launch'), glob(os.path.join('launch', '*launch.[pxy][yma]*'))),
+        (os.path.join('share', package_name, 'model') , glob(os.path.join('model',  '*.urdf'))),
+        (os.path.join('share', package_name, 'model') , glob(os.path.join('model',  '*.xml'))),
+        (os.path.join('share', package_name, 'model', 'meshes') , glob(os.path.join('model', 'meshes',  '*')))
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -24,6 +31,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'sim_control = openarm_control.sim_control_node:main',
+            'ee_control = openarm_control.ee_control_node:main'
         ],
     },
 )
